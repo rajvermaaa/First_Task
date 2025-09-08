@@ -18,7 +18,7 @@ const PORT = process.env.PORT || 4000;
 
 sequelize.sync({ alter: true }) // auto create/update tables
   .then(() => {
-    console.log("✅ Database connected & models synced");
+    console.log("Database connected & models synced");
     app.listen(PORT, () => console.log(`🚀 Server running on http://localhost:${PORT}`));
   })
-  .catch((err) => console.error("❌ DB connection error:", err));
+  .catch((err) => console.error("DB connection error:", err));

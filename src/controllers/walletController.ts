@@ -1,4 +1,4 @@
-import { Request, Response } from "express";
+                  import { Request, Response } from "express";
 import User from "../models/User";
 import { AuthRequest } from "../middleware/authMiddleware";
 
@@ -19,7 +19,7 @@ export const rechargeWallet = async (req: AuthRequest, res: Response) => {
     const userId = req.user.id;
 
     if (typeof amount !== "number" || amount <= 0) {
-      return res.status(400).json({ message: "Invalid userId or amount" });
+      return res.status(400).json({ message: "Invalid amount" });
     }
 
     // Fetch user
@@ -71,7 +71,7 @@ export const updateWallet = async (req: AuthRequest, res: Response) => {
     const { amount } = req.body;
     const userId = req.user.id;
 
-    if (typeof amount !== "number") {
+    if (typeof amount !== "number") { 
       return res.status(400).json({ message: "Amount is required" });
     }
 

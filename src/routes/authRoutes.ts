@@ -1,6 +1,6 @@
 import express from "express";
 import { register, login } from "../controllers/authController";
-import { protect, AuthRequest } from "../middleware/authMiddleware";
+import { auth, AuthRequest } from "../middleware/authMiddleware";
 
 const router = express.Router();
 
@@ -8,7 +8,7 @@ router.post("/register", register);
 router.post("/login", login);
 
 
-router.get("/me", protect, (req: AuthRequest, res) => {
+router.get("/me", auth, (req: AuthRequest, res) => {
   res.json({ message: "Authenticated user", user: req.user });
 });
 

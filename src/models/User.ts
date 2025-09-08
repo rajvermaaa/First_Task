@@ -1,7 +1,6 @@
 import { DataTypes, Model, Optional, Sequelize } from "sequelize";
 import sequelize from "../config/database";
 
-// 1. Define interface for User attributes
 interface UserAttributes {
   id: number;
   name: string;
@@ -9,14 +8,14 @@ interface UserAttributes {
   password: string;
   referralCode: string;
   referrerId?: number | null;
-  path: string; // ltree type
+  path: string; 
   wallet: number;
 }
 
-// 2. Define interface for creation attributes (optional fields)
+// Define interface for creation attributes (optional fields)
 interface UserCreationAttributes extends Optional<UserAttributes, "id" | "referrerId" | "path" | "wallet"> {}
 
-// 3. Define the User model
+// Define the User model
 class User extends Model<UserAttributes, UserCreationAttributes> implements UserAttributes {
   public id!: number;
   public name!: string;
@@ -28,7 +27,7 @@ class User extends Model<UserAttributes, UserCreationAttributes> implements User
   public wallet!: number;
 }
 
-// 4. Initialize the model
+
 User.init(
   {
     id: {
@@ -42,7 +41,7 @@ User.init(
     referralCode: { type: DataTypes.STRING, unique: true },
     referrerId: { type: DataTypes.INTEGER, allowNull: true },
     path: {
-      type: "LTREE", // <-- Use LTREE type
+      type: "LTREE", 
       allowNull: false,
     },
     wallet: { type: DataTypes.INTEGER, defaultValue: 0 },
@@ -56,8 +55,8 @@ User.init(
 
 export default User;
 
-// --------------------------------------
-// Example query: Find all users under a path
+
+
 export async function findUsersUnderPath(path: string, excludeId: number, limit = 5) {
   const result = await User.findAll({
     where: sequelize.literal(`path @> '${path}' AND id != ${excludeId}`),
